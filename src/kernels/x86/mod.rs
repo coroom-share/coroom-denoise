@@ -15,14 +15,6 @@ pub use cpu::available;
 use cpu::{FTZ_DAZ, csr_get, csr_set};
 use std::arch::x86_64::*;
 
-#[cfg(feature = "reference")]
-#[inline(always)]
-pub fn rcp(x: f32) -> f32 {
-    // SAFETY: SSE is part of the x86_64 baseline, so these intrinsics are
-    // always supported.
-    unsafe { _mm_cvtss_f32(_mm_rcp_ss(_mm_set_ss(x))) }
-}
-
 macro_rules! tier {
     ($name:ident, $frame:ident, $stage:ident, $feat:literal, $gemm:path $(, $wide:ident)?) => {
         #[derive(Clone, Copy)]
@@ -39,7 +31,7 @@ macro_rules! tier {
             #[inline(always)]
             fn rcp8(self, x: [f32; 8]) -> [f32; 8] {
                 // SAFETY: values of this type exist only where AVX was confirmed.
-                unsafe { from_ps(_mm256_rcp_ps(to_ps(x))) }
+                unsafe { from_ps(_mm256_div_ps(_mm256_set1_ps(1.0), to_ps(x))) }
             }
 
             #[inline(always)]

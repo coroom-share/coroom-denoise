@@ -3,7 +3,7 @@ mod common;
 use common::{available, enhance, f32s, input, mismatches, weights};
 use coroom_denoise::{Enhancer, Tier, Variant};
 
-fn matches_c(variant: Variant, reference: &str) {
+fn matches_reference(variant: Variant, reference: &str) {
     let w = weights(variant);
     let (inp, want) = (input(), f32s(reference));
     for tier in available() {
@@ -11,20 +11,20 @@ fn matches_c(variant: Variant, reference: &str) {
         assert_eq!(
             mismatches(&got, &want),
             0,
-            "{variant:?} {} differs from C",
+            "{variant:?} {} differs from the reference",
             tier.name()
         );
     }
 }
 
 #[test]
-fn medium_matches_c_on_every_tier() {
-    matches_c(Variant::Medium, "synth_medium.f32");
+fn medium_matches_the_reference_on_every_tier() {
+    matches_reference(Variant::Medium, "synth_medium.f32");
 }
 
 #[test]
-fn large_matches_c_on_every_tier() {
-    matches_c(Variant::Large, "synth_large.f32");
+fn large_matches_the_reference_on_every_tier() {
+    matches_reference(Variant::Large, "synth_large.f32");
 }
 
 #[test]

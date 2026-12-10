@@ -98,10 +98,6 @@ impl Kern for Scalar {
     }
 }
 
-#[cfg(target_arch = "x86_64")]
-pub use super::x86::rcp as rcp_impl;
-
-#[cfg(not(target_arch = "x86_64"))]
 #[inline(always)]
 pub fn rcp_impl(x: f32) -> f32 {
     1.0 / x

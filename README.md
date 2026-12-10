@@ -8,9 +8,11 @@ of [faster-enhancer.c](https://github.com/kdrkdrkdr/faster-enhancer.c), generali
 - No dependencies, no network, no allocation after construction.
 - The models are bundled; the int8 weights are built from them when the enhancer is created.
 - Hand-written kernels for AVX2, AVX-VNNI and AVX-512 VNNI, picked at start from what the CPU
-  supports. The output is bit-identical on every tier and every CPU, and bit-identical to
-  faster-enhancer.c on a CPU with AVX-512 (on other CPUs faster-enhancer.c rounds two bins of
-  the inverse FFT separately instead of with a fused multiply-add).
+  supports. The output is bit-identical on every tier, every CPU vendor and every operating
+  system: reciprocals are exact divisions (faster-enhancer.c uses the approximate reciprocal
+  instruction, which differs between vendors) and the FFT tables do not use the system math
+  library. The int8 weights are byte-identical to those of faster-enhancer.c, and the output
+  stays within about 42 dB SNR of it.
 - On a CPU without AVX2, FMA and F16C, or on another architecture, `Enhancer::new` returns
   `Error::Unsupported` so the caller can fall back to another engine.
 
@@ -31,7 +33,7 @@ cargo test --release --features reference
 
 The `reference` feature adds a portable scalar tier, used only by the tests as an exact
 reference; it is too slow for real time and is never selected at run time. The fixtures in
-`tests/fixtures` are a synthetic signal and the output of faster-enhancer.c for it.
+`tests/fixtures` are a synthetic signal and the expected output for it.
 
 ## Measuring
 

@@ -10,7 +10,7 @@ fn digest(variant: Variant) -> String {
 }
 
 #[test]
-fn the_medium_weights_match_the_c_blob() {
+fn the_medium_weights_match_faster_enhancer_c() {
     assert_eq!(
         digest(Variant::Medium),
         "d6f98e186bee6ed655b52a2edf5f707ccf761c755bb69de8de7f68cad42d7837"
@@ -18,7 +18,7 @@ fn the_medium_weights_match_the_c_blob() {
 }
 
 #[test]
-fn the_large_weights_match_the_c_blob() {
+fn the_large_weights_match_faster_enhancer_c() {
     assert_eq!(
         digest(Variant::Large),
         "f8518541a0b879a57d8646f1396522be7629c7e0367117f631a01b08d45bfeb3"
