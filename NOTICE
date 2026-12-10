@@ -1,0 +1,30 @@
+coroom-denoise
+==============
+
+coroom-denoise is a pure Rust int8 runtime for the FastEnhancer speech
+enhancement models. It is a port of faster-enhancer.c, generalized from the
+Medium model to Medium and Large, and is not affiliated with the authors of
+either project.
+
+FastEnhancer
+------------
+
+  FastEnhancer: Speed-Optimized Streaming Neural Speech Enhancement
+  https://github.com/aask1357/fastenhancer
+  Copyright (c) 2025 AHN Sung Hwan, MIT License.
+
+The files in models/ are the FastEnhancer Medium and Large 48 kHz ONNX
+models of the onnx-48khz-v1 release, unchanged. The int8 weights the runtime
+builds from them at load time are a quantized derivative of those models.
+
+faster-enhancer.c
+-----------------
+
+  A dependency-free C/SIMD int8 runtime for FastEnhancer-Medium
+  https://github.com/kdrkdrkdr/faster-enhancer.c
+  Copyright (c) 2026 faster-enhancer.c contributors, MIT License.
+
+The pipeline, the weight format, the quantization scheme and the kernel
+designs of this crate are ported from faster-enhancer.c. Its NOTICE lists the
+projects that informed its kernels (ggml/llama.cpp, XNNPACK, oneDNN, ARM
+KleidiAI); no source code of those projects is included here.

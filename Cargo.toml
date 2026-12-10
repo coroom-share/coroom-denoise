@@ -1,0 +1,33 @@
+[package]
+name = "coroom-denoise"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Pure Rust int8 runtime for the FastEnhancer Medium and Large speech enhancement models at 48 kHz"
+repository = "https://github.com/coroom-share/coroom-denoise"
+publish = false
+include = ["src/**", "models/**", "LICENSE", "NOTICE", "README.md"]
+
+[lib]
+name = "coroom_denoise"
+path = "src/lib.rs"
+
+[[bin]]
+name = "coroom-denoise-run"
+path = "src/bin/coroom-denoise-run.rs"
+
+[features]
+reference = []
+
+[dev-dependencies]
+sha2 = "=0.11.0"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+debug = false
+
+[profile.test]
+opt-level = 3
