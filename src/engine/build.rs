@@ -15,7 +15,6 @@ impl Engine {
         let fc1 = F1 * c1;
         Engine {
             stft: Stft::new(cfg.hop),
-            wide: false,
             spec: vec![0.0; N_FFT],
             spec_out: vec![0.0; N_FFT],
             mask: vec![0.0; N_FFT],

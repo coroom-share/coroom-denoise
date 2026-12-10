@@ -79,7 +79,7 @@ impl Stft {
     }
 
     #[inline(always)]
-    pub fn synthesize(&mut self, spec: &[f32], output: &mut [f32], wide: bool) {
+    pub fn synthesize(&mut self, spec: &[f32], output: &mut [f32]) {
         let (sr, si) = spec.split_at(BINS);
         for f in 0..BINS {
             let (re, im) = (sr[f], si[f]);
@@ -89,8 +89,7 @@ impl Stft {
             self.re[f] = re * factor;
             self.im[f] = im * factor;
         }
-        self.fft
-            .inverse(&self.re, &self.im, 0.0, &mut self.buf, wide);
+        self.fft.inverse(&self.re, &self.im, 0.0, &mut self.buf);
         let cl = N_FFT - self.hop;
         for n in 0..N_FFT {
             self.buf[n] = if n < cl {

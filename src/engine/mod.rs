@@ -18,7 +18,6 @@ use wino::{WinoBuf, wino};
 pub struct Engine {
     pub model: Model,
     pub stft: Stft,
-    pub wide: bool,
     spec: Vec<f32>,
     spec_out: Vec<f32>,
     mask: Vec<f32>,
@@ -149,7 +148,7 @@ impl Engine {
             #[inline(always)]
             || {
                 conv::mask(&self.spec, &self.mask, &mut self.spec_out);
-                self.stft.synthesize(&self.spec_out, output, self.wide);
+                self.stft.synthesize(&self.spec_out, output);
             },
         );
     }

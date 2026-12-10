@@ -22,7 +22,7 @@ impl Fft {
     }
 
     #[inline(always)]
-    pub fn inverse(&mut self, in_re: &[f32], in_im: &[f32], nyq: f32, out: &mut [f32], wide: bool) {
+    pub fn inverse(&mut self, in_re: &[f32], in_im: &[f32], nyq: f32, out: &mut [f32]) {
         self.zr[0] = in_re[0] + nyq;
         self.zi[0] = in_re[0] - nyq;
         for k in 1..HALF {
@@ -31,7 +31,7 @@ impl Fft {
             let dif = (kr - nr, ki + ni);
             let tw = (self.rf_re[k], 0.0 - self.rf_im[k]);
             let mut d = cmul_wide(dif, tw);
-            if wide && (k == 509 || k == 510) {
+            if k == 509 || k == 510 {
                 d.1 = dif.1.mul_add(tw.0, dif.0 * tw.1);
             }
             self.zr[k] = sum.0 - d.1;

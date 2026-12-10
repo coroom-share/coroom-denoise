@@ -63,8 +63,7 @@ impl Enhancer {
     pub fn new(variant: Variant, weights: &[u8]) -> Result<Enhancer, Error> {
         let tier = Tier::best().ok_or(Error::Unsupported)?;
         let model = blob::parse(config::Config::of(variant), weights)?;
-        let mut engine = Engine::new(model);
-        engine.wide = Tier::Avx512Vnni.available();
+        let engine = Engine::new(model);
         Ok(Enhancer { engine, tier })
     }
 
