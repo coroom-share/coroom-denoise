@@ -22,7 +22,8 @@ pub struct Fft {
 
 fn angle(num: f64, den: f64) -> (f32, f32) {
     let a = -2.0 * PI * num / den;
-    (a.cos() as f32, a.sin() as f32)
+    let (c, s) = crate::trig::cos_sin(a);
+    (c as f32, s as f32)
 }
 
 #[inline(always)]

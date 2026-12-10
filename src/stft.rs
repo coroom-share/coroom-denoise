@@ -22,7 +22,7 @@ impl Stft {
     pub fn new(hop: usize) -> Stft {
         let win: Vec<f32> = (0..N_FFT)
             .map(|n| {
-                let c = (2.0 * PI * n as f64 / N_FFT as f64).cos();
+                let c = crate::trig::cos_sin(2.0 * PI * n as f64 / N_FFT as f64).0;
                 (-0.5f64).mul_add(c, 0.5) as f32
             })
             .collect();

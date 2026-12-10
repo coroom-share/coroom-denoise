@@ -10,6 +10,7 @@ mod onnx;
 mod quant;
 mod rfft;
 mod stft;
+mod trig;
 mod vec16;
 mod vec8;
 
